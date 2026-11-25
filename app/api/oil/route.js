@@ -1,0 +1,18 @@
+import Entry from "@/models/Entry";
+import { guard } from "@/lib/server";
+export const dynamic = "force-dynamic";
+
+export const GET = guard(async () => {
+  const last = await Entry.findOne({
+    type: "maintenance",
+    category: "Oil Change",
+  })
+    .sort({ date: -1, createdAt: -1 })
+    .lean();
+  if (!last) return Response.json({ date: null, km: 0 });
+  const r = await Entry.aggregate([
+    { $match: { date: { $gt: last.date } } },
+    { $group: { _id: null, km: { $sum: "$km" } } },
+  ]);
+  return Response.json({ date: last.date, km: r[0]?.km || 0 });
+});
