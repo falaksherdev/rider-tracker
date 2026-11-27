@@ -62,6 +62,11 @@ export default function Dashboard({ entries, settings, view, anchor }) {
         />
         <Stat label="Total KM" value={`${n1(s.km)} km`} />
         <Stat
+          label="Total KM"
+          value={`${n1(s.km)} km`}
+          sub={s.personalKm ? `+${n1(s.personalKm)} km personal` : undefined}
+        />
+        <Stat
           label="Petrol Expense"
           value={rs(s.petrol)}
           sub={`${n1(s.liters)} L consumed`}
