@@ -2,6 +2,7 @@
 import dynamic from "next/dynamic";
 import OilCard from "./OilCard";
 import { C, n1, rs, summarize } from "@/lib/calc";
+import TankCard from "./TankCard";
 // recharts sirf browser mein (SSR/hydration errors se bachne ke liye)
 const Charts = dynamic(() => import("./Charts"), {
   ssr: false,
