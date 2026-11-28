@@ -61,7 +61,7 @@ export default function Dashboard({ entries, settings, view, anchor }) {
           value={rs(s.gross)}
           sub={s.earn.Other ? `Other: ${rs(s.earn.Other)}` : undefined}
         />
-        <Stat label="Total KM" value={`${n1(s.km)} km`} />
+
         <Stat
           label="Total KM"
           value={`${n1(s.km)} km`}
