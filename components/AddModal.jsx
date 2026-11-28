@@ -42,6 +42,7 @@ export default function AddModal({ settings, defaultApp, onClose, onSaved }) {
     cmode: "amount",
     fare: "",
     pct: "",
+    full: false,
   });
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
@@ -70,6 +71,7 @@ export default function AddModal({ settings, defaultApp, onClose, onSaved }) {
       body.amount = +f.amount;
       body.petrolPrice = +f.price;
     }
+    if (type === "fuel" && f.full) body.category = "Full Tank";
     if (type === "maintenance") {
       body.amount = +f.amount;
       body.category =
@@ -171,6 +173,17 @@ export default function AddModal({ settings, defaultApp, onClose, onSaved }) {
             <Field label="Petrol amount (Rs)">{num("amount", "0")}</Field>
             <Field label="Petrol price / liter (Rs)">{num("price", "0")}</Field>
             <p className="text-sm text-emerald-300">≈ {n1(liters)} liters</p>
+            <label className="flex items-center gap-3 rounded-xl border border-white/10 p-3">
+              <input
+                type="checkbox"
+                className="h-5 w-5 accent-emerald-400"
+                checked={f.full}
+                onChange={(e) => setF({ ...f, full: e.target.checked })}
+              />
+              <span className="text-sm">
+                Tanki full ki (tracker 0 se shuru)
+              </span>
+            </label>
           </>
         )}
         {type === "maintenance" && (

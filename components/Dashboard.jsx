@@ -124,6 +124,7 @@ export default function Dashboard({ entries, settings, view, anchor }) {
             : "Actual expense — profit mein sirf asal kharcha minus hota hai"}
         </p>
       </div>
+      <TankCard refresh={entries} mileage={settings.mileage} />
       <OilCard refresh={entries} />
       <div className="card">
         <p className="mb-3 text-sm font-semibold">Efficiency</p>
