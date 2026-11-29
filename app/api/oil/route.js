@@ -2,11 +2,12 @@ import Entry from "@/models/Entry";
 import { guard } from "@/lib/server";
 export const dynamic = "force-dynamic";
 
-export const GET = guard(async () => {
-  const last = await Entry.findOne({
-    type: "maintenance",
-    category: "Oil Change",
-  })
+export const GET = guard(async (req) => {
+  const cat =
+    new URL(req.url).searchParams.get("cat") === "Tuning"
+      ? "Tuning"
+      : "Oil Change";
+  const last = await Entry.findOne({ type: "maintenance", category: cat })
     .sort({ date: -1, createdAt: -1 })
     .lean();
   if (!last) return Response.json({ date: null, km: 0 });

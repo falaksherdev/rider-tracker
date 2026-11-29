@@ -3,6 +3,7 @@ import dynamic from "next/dynamic";
 import OilCard from "./OilCard";
 import { C, n1, rs, summarize } from "@/lib/calc";
 import TankCard from "./TankCard";
+import TuningCard from "./TuningCard";
 // recharts sirf browser mein (SSR/hydration errors se bachne ke liye)
 const Charts = dynamic(() => import("./Charts"), {
   ssr: false,
@@ -127,6 +128,7 @@ export default function Dashboard({ entries, settings, view, anchor }) {
       </div>
       <TankCard refresh={entries} mileage={settings.mileage} />
       <OilCard refresh={entries} />
+      <TuningCard refresh={entries} />
       <div className="card">
         <p className="mb-3 text-sm font-semibold">Efficiency</p>
         <div className="grid grid-cols-3 gap-2 text-center">
