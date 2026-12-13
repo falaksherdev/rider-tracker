@@ -147,7 +147,9 @@ export default function Home() {
           anchor={anchor}
         />
       )}
-      {tab === "history" && <History entries={shown} onChanged={load} />}
+      {tab === "history" && (
+        <History entries={shown} appF={appF} onChanged={load} />
+      )}
       {tab === "settings" && (
         <SettingsView
           settings={settings}
