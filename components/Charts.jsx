@@ -46,8 +46,8 @@ export default function Charts({ entries, view, anchor }) {
         </div>
       </div>
       <div className="card">
-        <p className="mb-2 text-sm font-semibold">Fuel vs Maintenance</p>
-        {pie.length === 0 ? <p className="py-8 text-center text-sm text-zinc-500">Is period mein koi kharcha nahi</p> : (
+        <p className="mb-2 text-sm font-semibold">Petrol vs Maintenance</p>
+        {pie.length === 0 ? <p className="py-8 text-center text-sm text-zinc-500">No expenses in this period</p> : (
           <div className="h-56 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>

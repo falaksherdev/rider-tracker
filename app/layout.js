@@ -1,7 +1,7 @@
 import './globals.css';
 export const metadata = {
   title: 'Rider Tracker',
-  description: 'Expense & Earnings Tracker for bike riders',
+  description: 'Expense and earnings tracker for bike riders',
   appleWebApp: { capable: true, statusBarStyle: 'black-translucent', title: 'Rider Tracker' },
   formatDetection: { telephone: false },
 };

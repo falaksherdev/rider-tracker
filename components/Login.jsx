@@ -15,7 +15,7 @@ export default function Login({ onDone }) {
         <input className="input" type="password" placeholder="Password" value={pw} autoComplete="current-password"
           onChange={(e) => setPw(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && submit()} />
         {err && <p className="text-sm text-red-400">{err}</p>}
-        <button className="btn-neon w-full" disabled={busy} onClick={submit}>{busy ? '...' : 'Login'}</button>
+        <button className="btn-neon w-full" disabled={busy} onClick={submit}>{busy ? '...' : 'Log in'}</button>
       </div>
     </div>
   );

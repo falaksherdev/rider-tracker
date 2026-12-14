@@ -2,6 +2,7 @@ import Entry from '@/models/Entry';
 import { guard } from '@/lib/server';
 export const dynamic = 'force-dynamic';
 
+// Returns the date of the last Oil Change (or Tuning) and the km driven since then.
 export const GET = guard(async (req) => {
   const cat = new URL(req.url).searchParams.get('cat') === 'Tuning' ? 'Tuning' : 'Oil Change';
   const last = await Entry.findOne({ type: 'maintenance', category: cat })
