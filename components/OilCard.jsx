@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { n1 } from "@/lib/calc";
 
-const INTERVAL = 900;
+const INTERVAL = 950;
 
 export default function OilCard({ refresh }) {
   const [o, setO] = useState(null);
